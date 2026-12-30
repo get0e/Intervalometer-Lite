@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.keystore
+*.jks
+work/
+outputs/
+.idea/
+.DS_Store
+
+*.p12
+*.pem
+*.idsig
+private/
