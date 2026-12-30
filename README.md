@@ -4,14 +4,51 @@ Automate repeated shutter taps for star trails and timelapses while keeping the 
 
 [Download beta 3 for Android](https://github.com/get0e/Intervalometer-Lite/releases/download/v1.0.0-beta.3/Intervalometer-Lite-beta3.apk) · [Release notes and checksum](https://github.com/get0e/Intervalometer-Lite/releases/tag/v1.0.0-beta.3)
 
-## First shoot
+## From download to your first shot
 
-1. Install the APK and tap **Use Intervalometer**. Enable OpenIntervalometer in Android Accessibility when prompted, then return and tap again.
-2. In your camera, select Pro mode and set focus, ISO and exposure. Drag the panel by its top edge and move the red target to the center of the shutter.
-3. Tap **Timer**, **#Images** or **Interval** to enter values. The interval runs from the start of one tap to the start of the next. **+** adds one second.
-4. Try three shots first. Check your gallery because the counter tracks gestures and cannot verify that photos were saved.
+### 1. Download and install
 
-For star trails, try a 20-second camera exposure and a 21-second interval. Increase the interval if your phone needs more time to save each frame.
+Tap **Download beta 3 for Android** above. Open `Intervalometer-Lite-beta3.apk` from Downloads. If Android asks which app to use, select **Package installer** and tap **Just once**. The installer calls the app **OpenIntervalometer**.
+
+<p align="center">
+  <img src="docs/images/01-download.jpg" width="280" alt="The beta 3 download link highlighted on GitHub">
+  <img src="docs/images/02-installer.jpg" width="280" alt="Android offering Package installer and the Just once option">
+</p>
+
+If Play Protect blocks installation, keep it enabled and [read the safety notes](#permissions-and-safety) before continuing.
+
+### 2. Open the app and enable the controls
+
+Tap **Open**, then **Use Intervalometer**. On the first launch, tap **Open settings**, find **OpenIntervalometer** under Accessibility and review the prompt. If you choose to enable it, return to the app and tap **Use Intervalometer** again.
+
+<p align="center">
+  <img src="docs/images/03-open.jpg" width="280" alt="Installation completed with the green Open button">
+  <img src="docs/images/04-launch.jpg" width="280" alt="The blue Use Intervalometer button on the home screen">
+</p>
+
+### 3. Line up the shutter
+
+Wait for the floating panel to appear over your camera. Choose your camera mode first, then drag the panel by its top edge so it stays clear of the shutter. **Center the red crosshair on the shutter button**, as shown below. If you rotate the phone or change modes, check the alignment again.
+
+<p align="center">
+  <img src="docs/images/05-shutter.jpg" width="320" alt="Camera with the timer and interval controls at the top left and the red target centered on the shutter at the bottom">
+</p>
+
+### 4. Try three shots, then shoot the stars
+
+Tap a value to edit it. Start with the short test in Photo mode. The screenshot above shows the longer star trail setup.
+
+| Control | Quick test | Star trails |
+| --- | ---: | ---: |
+| Timer · wait before the first tap | 3 s | 3 s |
+| #Images · number of taps | 3 | 300 |
+| Interval · time between tap starts | 5 s | 21 s |
+
+Tap **Start**. The target disappears so the taps can reach the camera. Keep the camera open and check your gallery afterward. The counter tracks gestures, and a busy camera can miss a photo.
+
+For star trails, mount your phone on a tripod and set a **20-second exposure in your camera’s Pro mode**. A 21-second interval leaves one second for saving. If your camera needs longer, increase the interval with **+**. Each tap adds one second. At the settings above, 300 shots take about 1 hour 45 minutes.
+
+## Overlay controls
 
 | Control | Action |
 | --- | --- |
@@ -22,13 +59,8 @@ For star trails, try a 20-second camera exposure and a 21-second interval. Incre
 | ↺ | Stop and reset to a 3-second timer, 300 attempts and a 21-second interval |
 | × | Cancel pending taps and close the panel |
 
-## Privacy and compatibility
-
-The Accessibility service uses window metadata to check camera focus and sends taps to the chosen position. It does not read screen text or record images. The app requests no network or camera permission. Losing camera focus stops capture. A tap already sent may finish.
-
-Some cameras restrict overlays or simulated taps. Play Protect may block downloaded apps that use Accessibility. Keep device protections enabled. Test your setup before a long shoot.
-
-## Build
+<details>
+<summary>Build from source · MIT license</summary>
 
 Use JDK 17, Android SDK 36 and Build Tools 35.0.0. Set ANDROID_HOME and run the following from the repository root.
 
@@ -39,3 +71,29 @@ Use JDK 17, Android SDK 36 and Build Tools 35.0.0. Set ANDROID_HOME and run the 
 Find the debug APK under `app/build/outputs/apk/debug/`. For a separately signed release, point SIGNING_DIR at your own private directory containing release.p12 with alias openinterval and a password file named password. Run `./release.sh`. Keep credentials outside the repository.
 
 Released under the [MIT license](LICENSE).
+
+</details>
+
+## Permissions and safety
+
+**Installing the APK.** Android may ask whether your browser or file manager can install apps from this source. Only grant that access if you trust the source. You can turn it off again after installation. If [Google Play Protect](https://support.google.com/googleplay/answer/2812853?hl=en) blocks the APK, keep scanning enabled and [report the warning](https://github.com/get0e/Intervalometer-Lite/issues/new) with your phone model and Android version. Remove personal details from screenshots first.
+
+**Accessibility.** Android gives accessibility services powerful access, including the ability to inspect windows and perform gestures. Only enable a service you trust. [Android’s restricted settings guide](https://support.google.com/android/answer/12623953?hl=en) explains the risks. You can switch off OpenIntervalometer in Accessibility settings after your shoot.
+
+**How this build uses that access.** The [shutter service](app/src/main/java/io/openinterval/ShutterService.kt) displays the floating controls, checks which window has focus and taps the spot you chose. Losing camera focus stops the sequence. A tap already sent may finish. The service does not read screen text or record screen images. The [app manifest](app/src/main/AndroidManifest.xml) requests no internet, camera, microphone or photo-library permissions. Your camera takes and saves the photos.
+
+---
+
+**Happy stargazing and astrophotography!** 🌙
+
+```text
+       ✧       __      __          ⋆
+              /  )    (  \
+    ⋆        /  /      \  \
+            (  (________)  )   ✧
+            /  ୨୧           \
+           |   .--------.   |
+           |  ( •  ᴗ  •  )  |    ☾
+            \  '--------'  /
+        ✧    '---∪----∪---'    ♡
+```
