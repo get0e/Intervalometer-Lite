@@ -27,7 +27,15 @@ Tap **Download beta 3 for Android** above. Open `Intervalometer-Lite-beta3.apk` 
 
 **“App blocked to protect your device”** means the APK downloaded but Android blocked installation. [Google may block downloaded apps that request Accessibility](https://developers.google.com/android/play-protect/warning-dev-guidance). This app uses that access to tap the shutter. Downloading the same APK again won’t resolve the warning.
 
-Keep Play Protect enabled. To review the warning, open **Play Store → profile picture → Play Protect**. If the block remains, stop installation and [report it here](https://github.com/get0e/Intervalometer-Lite/issues/new). Include the exact warning and remove personal details from screenshots. The maintainer can request a review from Google.
+#### Where to find Google Play Protect
+
+1. Open the **Google Play Store**.
+2. Tap your **profile picture** in the top-right corner.
+3. Choose **Play Protect** to review your security status and any alerts.
+
+![Illustrated guide showing the Play Store icon, the profile button and the Play Protect menu item](docs/images/play-protect.jpg)
+
+**Keep Play Protect enabled.** If the block remains, stop installation and [report it here](https://github.com/get0e/Intervalometer-Lite/issues/new). Include the exact warning and remove personal details from screenshots. The maintainer can request a review from Google.
 
 ### 2. Open the app and enable the controls
 
